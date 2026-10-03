@@ -1,15 +1,16 @@
 import { PassedInitialConfig } from 'angular-auth-oidc-client';
+import { environment } from '../../environments/environment';
 
 export const authConfig: PassedInitialConfig = {
   config: {
-    authority: 'http://localhost:8181/realms/spring-microservices-security-realm',
+    authority: `${environment.keycloakUrl}/realms/${environment.keycloakRealm}`,
     redirectUrl: window.location.origin,
     postLogoutRedirectUri: window.location.origin,
-    clientId: 'angular-client',
+    clientId: environment.keycloakClientId,
     scope: 'openid profile offline_access',
     responseType: 'code',
     silentRenew: true,
     useRefreshToken: true,
     renewTimeBeforeTokenExpiresInSeconds: 30,
   }
-}
+};

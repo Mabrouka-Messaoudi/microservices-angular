@@ -3,6 +3,7 @@ import {Product} from "../../model/product";
 import {Observable} from "rxjs";
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {Order} from "../../model/order";
+import {environment} from "../../../environments/environment";
 
 @Injectable({
   providedIn: 'root'
@@ -19,6 +20,6 @@ export class OrderService {
       }),
       responseType: 'text' as 'json'
     };
-    return this.httpClient.post<string>('http://localhost:9000/api/order', order, httpOptions);
+    return this.httpClient.post<string>(`${environment.apiGatewayUrl}/api/order`, order, httpOptions);
   }
 }
